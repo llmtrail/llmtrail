@@ -1,5 +1,6 @@
 import {
   context as otelContext,
+  createContextKey,
   diag,
   INVALID_SPAN_CONTEXT,
   SpanKind,
@@ -58,8 +59,20 @@ export interface LlmCallResult {
   /** Only set when the provider reported it. Never guessed. */
   inputTokens?: number
   outputTokens?: number
+  /**
+   * Only called when `captureContent` is enabled. Used if the start did not set input
+   * messages (e.g. when the rendered prompt is only known from the response).
+   */
+  inputMessages?: () => GenAiMessage[] | undefined
   /** Only called when `captureContent` is enabled. */
   outputMessages?: () => GenAiMessage[] | undefined
+}
+
+const IN_CALL = createContextKey('llmtrail.inside-llm-call')
+
+/** True when the context is already inside an llmtrail LLM call (used to avoid double spans). */
+export function isInsideLlmCall(ctx: Context = otelContext.active()): boolean {
+  return ctx.getValue(IN_CALL) === true
 }
 
 /** Run `fn` and swallow (but log) any error: telemetry must never break the call. */
@@ -123,6 +136,7 @@ export class LlmCall {
   private readonly ctxMetricAttributes: Attributes
   private firstChunkAt?: number
   private ended = false
+  private hasInput = false
 
   private constructor(start: LlmCallStart) {
     this.cfg = getConfig()
@@ -149,7 +163,10 @@ export class LlmCall {
 
     safe('input messages', () => {
       const s = serializeMessages(this.cfg, 'input', start.inputMessages)
-      if (s) this.span.setAttribute(ATTR_GEN_AI_INPUT_MESSAGES, s)
+      if (s) {
+        this.span.setAttribute(ATTR_GEN_AI_INPUT_MESSAGES, s)
+        this.hasInput = true
+      }
     })
   }
 
@@ -160,7 +177,7 @@ export class LlmCall {
 
   /** Context with this span active: run the real call inside it so HTTP spans nest below. */
   get context(): Context {
-    return trace.setSpan(this.parent, this.span)
+    return trace.setSpan(this.parent, this.span).setValue(IN_CALL, true)
   }
 
   /** Mark the arrival of the first streamed chunk. */
@@ -203,6 +220,10 @@ export class LlmCall {
       if (cost) {
         span.setAttribute(ATTR_LLMTRAIL_COST, cost.amount)
         span.setAttribute(ATTR_LLMTRAIL_COST_CURRENCY, cost.currency)
+      }
+      if (!this.hasInput) {
+        const inp = serializeMessages(this.cfg, 'input', result.inputMessages)
+        if (inp) span.setAttribute(ATTR_GEN_AI_INPUT_MESSAGES, inp)
       }
       const out = serializeMessages(this.cfg, 'output', result.outputMessages)
       if (out) span.setAttribute(ATTR_GEN_AI_OUTPUT_MESSAGES, out)
