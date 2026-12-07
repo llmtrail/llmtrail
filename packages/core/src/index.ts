@@ -31,3 +31,4 @@ export {
   usageOf,
   StreamObserver,
 } from './sap-orchestration/extract.js'
+export { LlmtrailCallbackHandler, type LlmtrailCallbackHandlerOptions } from './langchain/handler.js'
