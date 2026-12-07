@@ -40,10 +40,11 @@ curl -u alice: -H 'content-type: application/json' \
 In Tempo, one trace per request:
 
 ```
-POST /odata/v4/ask/ask                  (server, @cap-js/telemetry)
-└─ AskService - handle ask              (CAP)
-   └─ chat gpt-4o                       (llmtrail: gen_ai.*, cap.*, llmtrail.cost)
-      └─ post → POST                    (HTTP call to AI Core)
+POST                                    (HTTP server, @cap-js/telemetry)
+└─ AskService - tx                      (CAP)
+   └─ AskService - handle ask
+      └─ chat gpt-4o                    (llmtrail: gen_ai.*, cap.*, llmtrail.cost)
+         └─ post → POST                 (Cloud SDK + HTTP call to AI Core)
 ```
 
 In Prometheus (names after the Collector's OTLP → Prometheus translation, which may add unit suffixes):
