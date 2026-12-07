@@ -14,4 +14,5 @@ export {
 } from './config.js'
 export { computeCost, findPrice, type Cost, type TokenUsage } from './cost.js'
 export { hashId } from './hash.js'
+export { LlmCall, errorType, type LlmCallResult, type LlmCallStart } from './llm-call.js'
 export { VERSION } from './version.js'
