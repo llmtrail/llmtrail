@@ -1,0 +1,26 @@
+{
+  "name": "llmtrail-test-app-plain",
+  "private": true,
+  "description": "Same service, without @cap-js/telemetry: no OpenTelemetry SDK is registered.",
+  "dependencies": {
+    "@llmtrail/cap": "*",
+    "@sap-ai-sdk/orchestration": "*",
+    "@sap/cds": "*"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": { "tenant": "t1", "roles": [] }
+        }
+      },
+      "llmtrail": {
+        "captureContent": true,
+        "pricing": {
+          "gpt-4o": { "input": 2.5, "output": 10 }
+        }
+      }
+    }
+  }
+}
