@@ -1,0 +1,38 @@
+{
+  "name": "cap-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "llmtrail demo: CAP + SAP Cloud SDK for AI + @cap-js/telemetry exporting OTLP to localhost:4318",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "cds-serve",
+    "start:mock": "AICORE_MOCK=true cds-serve",
+    "watch": "cds watch"
+  },
+  "dependencies": {
+    "@cap-js/telemetry": "^2.2.0",
+    "@llmtrail/cap": "^0.1.0",
+    "@opentelemetry/exporter-metrics-otlp-proto": "^0.223.0",
+    "@opentelemetry/exporter-trace-otlp-proto": "^0.223.0",
+    "@sap-ai-sdk/orchestration": "^2.19.1",
+    "@sap/cds": "^10.2.2"
+  },
+  "cds": {
+    "requires": {
+      "telemetry": {
+        "kind": "telemetry-to-otlp",
+        "metrics": {
+          "config": { "exportIntervalMillis": 10000, "exportTimeoutMillis": 5000 }
+        }
+      },
+      "llmtrail": {
+        "autoInstrument": true,
+        "captureContent": false,
+        "pricing": {
+          "gpt-4o": { "input": 2.5, "output": 10, "per": 1000000, "currency": "USD" },
+          "gpt-4o-mini": { "input": 0.15, "output": 0.6, "per": 1000000, "currency": "USD" }
+        }
+      }
+    }
+  }
+}

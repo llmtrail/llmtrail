@@ -1,0 +1,13 @@
+### One completion (mocked users: alice has no password)
+POST http://localhost:4004/odata/v4/ask/ask
+Authorization: Basic alice:
+Content-Type: application/json
+
+{ "question": "What is OpenTelemetry?", "model": "gpt-4o" }
+
+### Streamed completion
+POST http://localhost:4004/odata/v4/ask/askStream
+Authorization: Basic alice:
+Content-Type: application/json
+
+{ "question": "What is SAP CAP?" }
