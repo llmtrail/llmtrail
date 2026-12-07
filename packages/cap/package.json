@@ -1,0 +1,69 @@
+{
+  "name": "@llmtrail/cap",
+  "version": "0.1.0",
+  "description": "SAP CAP plugin: zero-code OpenTelemetry instrumentation of LLM calls made with the SAP Cloud SDK for AI.",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cds-plugin": "./cds-plugin.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cds-plugin.js",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "sap",
+    "cap",
+    "cds-plugin",
+    "opentelemetry",
+    "llm",
+    "genai",
+    "ai-core"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/**/*.test.mts\""
+  },
+  "peerDependencies": {
+    "@llmtrail/core": "^0.1.0",
+    "@sap-ai-sdk/orchestration": "^2.0.0",
+    "@sap/cds": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "@sap-ai-sdk/orchestration": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.2",
+    "@cap-js/telemetry": "^2.2.0",
+    "@llmtrail/core": "^0.1.0",
+    "@opentelemetry/api": "~1.9.1",
+    "@opentelemetry/context-async-hooks": "^2.12.1",
+    "@opentelemetry/sdk-metrics": "^2.12.1",
+    "@opentelemetry/sdk-trace-base": "^2.12.1",
+    "@sap-ai-sdk/orchestration": "^2.19.1",
+    "@sap/cds": "^10.2.2",
+    "nock": "^15.0.7"
+  },
+  "cds": {
+    "requires": {
+      "llmtrail": {
+        "autoInstrument": true,
+        "captureContent": false
+      }
+    }
+  }
+}

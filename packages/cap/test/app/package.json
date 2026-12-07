@@ -1,0 +1,36 @@
+{
+  "name": "llmtrail-test-app",
+  "private": true,
+  "dependencies": {
+    "@cap-js/telemetry": "*",
+    "@llmtrail/cap": "*",
+    "@sap-ai-sdk/orchestration": "*",
+    "@sap/cds": "*"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": { "tenant": "t1", "roles": [] }
+        }
+      },
+      "telemetry": {
+        "kind": "telemetry-to-console",
+        "tracing": {
+          "exporter": { "module": "./memory-exporter.js", "class": "MemorySpanExporter" },
+          "processor": { "kind": "SimpleSpanProcessor" }
+        },
+        "metrics": {
+          "exporter": { "module": "./memory-exporter.js", "class": "MemoryMetricExporter" },
+          "config": { "exportIntervalMillis": 3600000 }
+        }
+      },
+      "llmtrail": {
+        "pricing": {
+          "gpt-4o": { "input": 2.5, "output": 10, "per": 1000000, "currency": "USD" }
+        }
+      }
+    }
+  }
+}
