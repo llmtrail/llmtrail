@@ -7,7 +7,13 @@ A CAP app that calls SAP AI Core through `@sap-ai-sdk/orchestration`, with no te
 
 ## Run
 
-Prerequisite: an OpenTelemetry Collector listening on `localhost:4318` (OTLP/HTTP), for example forwarding traces to Tempo and metrics to Prometheus.
+Prerequisite: something that receives OTLP/HTTP on `localhost:4318`. If you have nothing, the
+quickest option is Grafana's all-in-one image (Collector + Tempo + Prometheus + Loki + Grafana):
+
+```sh
+docker run -d --name lgtm -p 3000:3000 -p 4317:4317 -p 4318:4318 grafana/otel-lgtm
+# Grafana: http://localhost:3000   ·   remove with: docker rm -f lgtm
+```
 
 From the repository root:
 
@@ -47,7 +53,24 @@ POST                                    (HTTP server, @cap-js/telemetry)
          └─ post → POST                 (Cloud SDK + HTTP call to AI Core)
 ```
 
-In Prometheus (names after the Collector's OTLP → Prometheus translation, which may add unit suffixes):
-`gen_ai_client_token_usage`, `gen_ai_client_operation_duration_seconds`, `llmtrail_cost`.
+Find them in Grafana → Explore → Tempo with TraceQL:
+`{ resource.service.name = "cap-demo" && name =~ "chat.*" }`
+
+In Prometheus (checked with `grafana/otel-lgtm`):
+`gen_ai_client_token_usage_{bucket,sum,count}`, `gen_ai_client_operation_duration_seconds_{bucket,sum,count}`,
+`llmtrail_cost_total`. For example:
+
+```promql
+sum by (gen_ai_request_model, gen_ai_token_type) (rate(gen_ai_client_token_usage_sum[5m]))
+sum by (gen_ai_request_model, llmtrail_cost_currency) (llmtrail_cost_total)
+```
+
+### Metric temporality
+
+`@cap-js/telemetry` exports metrics with **delta** temporality by default (what Dynatrace expects).
+Prometheus' OTLP receiver only accepts **cumulative** data and rejects delta histograms and counters
+(`invalid temporality and type combination`), so this demo declares the metrics exporter explicitly
+with `"temporalityPreference": 1` (cumulative) in `package.json`. Keep the default when exporting to
+Dynatrace.
 
 Model names returned by the mock end in `-mock` (e.g. `gpt-4o-mock`); cost is still computed because `gpt-4o` matches as a prefix.

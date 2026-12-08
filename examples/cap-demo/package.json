@@ -22,15 +22,35 @@
       "telemetry": {
         "kind": "telemetry-to-otlp",
         "metrics": {
-          "config": { "exportIntervalMillis": 10000, "exportTimeoutMillis": 5000 }
+          "exporter": {
+            "module": "@opentelemetry/exporter-metrics-otlp-proto",
+            "class": "OTLPMetricExporter",
+            "config": {
+              "temporalityPreference": 1
+            }
+          },
+          "config": {
+            "exportIntervalMillis": 10000,
+            "exportTimeoutMillis": 5000
+          }
         }
       },
       "llmtrail": {
         "autoInstrument": true,
         "captureContent": false,
         "pricing": {
-          "gpt-4o": { "input": 2.5, "output": 10, "per": 1000000, "currency": "USD" },
-          "gpt-4o-mini": { "input": 0.15, "output": 0.6, "per": 1000000, "currency": "USD" }
+          "gpt-4o": {
+            "input": 2.5,
+            "output": 10,
+            "per": 1000000,
+            "currency": "USD"
+          },
+          "gpt-4o-mini": {
+            "input": 0.15,
+            "output": 0.6,
+            "per": 1000000,
+            "currency": "USD"
+          }
         }
       }
     }
