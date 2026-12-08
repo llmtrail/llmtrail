@@ -106,6 +106,13 @@ All names are in [`packages/core/src/semconv.ts`](packages/core/src/semconv.ts).
   pseudonymisation, not anonymisation: configure a secret salt (`userHashSalt`) or turn it off.
 - Metrics never carry user-level attributes.
 
+## Documentation
+
+Detailed technical documentation is in [docs/](docs/README.md): [architecture](docs/architecture.md),
+[core](docs/core.md), [CAP plugin](docs/cap.md), [telemetry reference](docs/telemetry-reference.md),
+[development](docs/development.md), [troubleshooting](docs/troubleshooting.md), and a step-by-step
+guide to the [example](examples/cap-demo/README.md).
+
 ## Development
 
 ```sh

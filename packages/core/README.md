@@ -8,6 +8,9 @@ one yourself (or let a framework do it, e.g. `@cap-js/telemetry`). Without one, 
 
 For SAP CAP use [`@llmtrail/cap`](../cap/README.md), which configures this package for you.
 
+Full technical documentation: [docs/core.md](../../docs/core.md) ·
+[telemetry reference](../../docs/telemetry-reference.md).
+
 ## Installation
 
 ```sh

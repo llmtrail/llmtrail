@@ -9,6 +9,9 @@ llmtrail does **not** set up an OpenTelemetry SDK or exporter. It only uses
 the SDK, so the data goes wherever your app already sends telemetry (SAP Cloud Logging,
 Dynatrace, any OTLP endpoint). Without an SDK, everything is a no-op and the app works as before.
 
+Full technical documentation: [docs/cap.md](../../docs/cap.md) ·
+[telemetry reference](../../docs/telemetry-reference.md) · [troubleshooting](../../docs/troubleshooting.md).
+
 ## Installation
 
 ```sh
