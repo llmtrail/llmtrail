@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Framework-agnostic OpenTelemetry instrumentation for LLM calls: GenAI semantic conventions, cost and metrics.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/llmtrail/llmtrail.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/llmtrail/llmtrail/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/llmtrail/llmtrail/issues"
+  },
   "type": "commonjs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -18,13 +27,21 @@
     "README.md",
     "LICENSE"
   ],
-  "keywords": ["opentelemetry", "llm", "genai", "observability", "sap", "ai-core"],
+  "keywords": [
+    "opentelemetry",
+    "llm",
+    "genai",
+    "observability",
+    "sap",
+    "ai-core"
+  ],
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node --test --test-reporter=spec \"test/**/*.test.mts\""
+    "test": "node --test --test-reporter=spec \"test/**/*.test.mts\"",
+    "prepublishOnly": "npm run build && npm test"
   },
   "peerDependencies": {
     "@opentelemetry/api": "^1.9.0"
@@ -35,5 +52,8 @@
     "@opentelemetry/context-async-hooks": "^2.12.1",
     "@opentelemetry/sdk-metrics": "^2.12.1",
     "@opentelemetry/sdk-trace-base": "^2.12.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

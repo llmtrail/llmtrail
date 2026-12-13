@@ -9,8 +9,8 @@ llmtrail does **not** set up an OpenTelemetry SDK or exporter. It only uses
 the SDK, so the data goes wherever your app already sends telemetry (SAP Cloud Logging,
 Dynatrace, any OTLP endpoint). Without an SDK, everything is a no-op and the app works as before.
 
-Full technical documentation: [docs/cap.md](../../docs/cap.md) ·
-[telemetry reference](../../docs/telemetry-reference.md) · [troubleshooting](../../docs/troubleshooting.md).
+Full technical documentation: [docs/cap.md](https://github.com/llmtrail/llmtrail/blob/main/docs/cap.md) ·
+[telemetry reference](https://github.com/llmtrail/llmtrail/blob/main/docs/telemetry-reference.md) · [troubleshooting](https://github.com/llmtrail/llmtrail/blob/main/docs/troubleshooting.md).
 
 ## Installation
 
@@ -85,7 +85,7 @@ already have a span), so you can register it everywhere without double counting.
 
 ## What is emitted
 
-See the [root README](../../README.md#what-is-emitted) for the full table. CAP-specific attributes:
+See the [root README](https://github.com/llmtrail/llmtrail/blob/main/README.md#what-is-emitted) for the full table. CAP-specific attributes:
 
 | Attribute | Spans | Metrics | Source |
 |---|---|---|---|

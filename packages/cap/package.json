@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "SAP CAP plugin: zero-code OpenTelemetry instrumentation of LLM calls made with the SAP Cloud SDK for AI.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/llmtrail/llmtrail.git",
+    "directory": "packages/cap"
+  },
+  "homepage": "https://github.com/llmtrail/llmtrail/tree/main/packages/cap#readme",
+  "bugs": {
+    "url": "https://github.com/llmtrail/llmtrail/issues"
+  },
   "type": "commonjs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -34,7 +43,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/**/*.test.mts\""
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/**/*.test.mts\"",
+    "prepublishOnly": "npm run build && npm test"
   },
   "peerDependencies": {
     "@llmtrail/core": "^0.1.0",
@@ -65,5 +75,8 @@
         "captureContent": false
       }
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -1,15 +1,15 @@
 # @llmtrail/core
 
-Framework-independent part of [llmtrail](../../README.md): OpenTelemetry spans and metrics for LLM
+Framework-independent part of [llmtrail](https://github.com/llmtrail/llmtrail/blob/main/README.md): OpenTelemetry spans and metrics for LLM
 calls, following the GenAI semantic conventions, with cost estimation.
 
 Only depends on `@opentelemetry/api` (peer, ^1.9). It never registers an SDK or exporter: register
 one yourself (or let a framework do it, e.g. `@cap-js/telemetry`). Without one, all calls are no-ops.
 
-For SAP CAP use [`@llmtrail/cap`](../cap/README.md), which configures this package for you.
+For SAP CAP use [`@llmtrail/cap`](https://github.com/llmtrail/llmtrail/blob/main/packages/cap/README.md), which configures this package for you.
 
-Full technical documentation: [docs/core.md](../../docs/core.md) ·
-[telemetry reference](../../docs/telemetry-reference.md).
+Full technical documentation: [docs/core.md](https://github.com/llmtrail/llmtrail/blob/main/docs/core.md) ·
+[telemetry reference](https://github.com/llmtrail/llmtrail/blob/main/docs/telemetry-reference.md).
 
 ## Installation
 
@@ -60,7 +60,7 @@ try {
 | `contextProvider` | — | Adds application attributes to spans and metrics. |
 
 All names are defined in [`src/semconv.ts`](src/semconv.ts). What is emitted is described in the
-[root README](../../README.md#what-is-emitted).
+[root README](https://github.com/llmtrail/llmtrail/blob/main/README.md#what-is-emitted).
 
 ## Guarantees
 
